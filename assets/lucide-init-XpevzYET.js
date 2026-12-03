@@ -1,1 +1,0 @@
-import{n as e,t}from"./lucide-DBxyAGve.js";document.addEventListener(`DOMContentLoaded`,()=>{t({icons:e})});
