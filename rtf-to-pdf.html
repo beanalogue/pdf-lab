@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <meta
+      name="title"
+      content="RTF to PDF Online Free - RTF to PDF Tool | S&R Lab PDF 작업실"
+    />
+    <meta
+      name="description"
+      content="Convert Rich Text Format documents to PDF. Supports multiple files. Free, no uploads, no signup. Runs entirely in your browser."
+    />
+    <meta name="keywords" content="rtf to pdf, online pdf" />
+    <meta name="author" content="S&R Lab PDF 작업실" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Canonical URL -->
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <!-- Twitter Card -->
+    <!-- Mobile Web App -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="RTF to PDF" />
+
+    <title>RTF to PDF - Convert Rich Text Format to PDF - S&R Lab PDF 작업실</title>
+
+
+    <!-- Web App Manifest -->
+    <!-- Favicons -->
+    <script type="module" crossorigin src="/pdf-lab/assets/rtf-to-pdf-CSmg-DXn.js"></script>
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/lucide-DBxyAGve.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/lucide-init-XpevzYET.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/i18n-C2cKx48J.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/full-width-DIqeiVPc.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/dist-DtDNafWJ.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/dist-CzjzTGOP.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/__vite-browser-external-BwpP9LFt.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/purify.es-B9ve_eFf.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/ui-C9TauERW.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/main-IYVs1UHw.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/simple-mode-footer-KBumJPt0.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/libreoffice-loader-CPctTBAA.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/deduplicate-filename-B0k7ooLE.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/preload-helper-B4dPptmf.js">
+    <link rel="modulepreload" crossorigin href="/pdf-lab/assets/mobileMenu-CGb4P9So.js">
+    <link rel="stylesheet" crossorigin href="/pdf-lab/assets/lucide-Bohr5Liy.css">
+    <link rel="stylesheet" crossorigin href="/pdf-lab/assets/style-CbTsHf1N.css">
+    <link rel="manifest" href="/pdf-lab/site.webmanifest" />
+  <link rel="icon" href="/pdf-lab/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/pdf-lab/images/brand/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/pdf-lab/images/brand/icon-180.png" />
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+
+  <body class="antialiased bg-gray-900">
+     <nav class="srlab-bar" data-simple-nav="true" aria-label="S&amp;R Lab PDF 작업실">
+      <div class="srlab-bar__inner">
+        <a class="srlab-brand" href="/pdf-lab">
+          <img
+            class="srlab-brand__mark"
+            src="/pdf-lab/images/brand/srlab-emblem-ivory.png"
+            alt=""
+          />
+          <span class="srlab-brand__text">
+            <b>S&amp;R Lab PDF 작업실</b>
+            <small>PDF는 브라우저 안에서만 처리됩니다</small>
+          </span>
+        </a>
+        <div class="srlab-bar__actions">
+          <a class="srlab-link-btn" href="https://beanalogue.github.io/hwp-web/"
+            >← HWP 문서실로</a
+          >
+        </div>
+      </div>
+    </nav>
+     
+    <div
+      id="uploader"
+      class="min-h-screen flex flex-col items-center justify-start py-12 p-4 bg-gray-900"
+    >
+      <div
+        id="tool-uploader"
+        class="bg-gray-800 rounded-xl shadow-xl px-4 py-8 md:p-8 max-w-2xl w-full text-gray-200 border border-gray-700"
+      >
+        <button
+          id="back-to-tools"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+        >
+          <i data-lucide="arrow-left" class="cursor-pointer"></i>
+          <span class="cursor-pointer" data-i18n="tools.backToTools">
+            Back to Tools
+          </span>
+        </button>
+
+        <h1
+          class="text-2xl font-bold text-white mb-2"
+          data-i18n="tools:rtfToPdf.name"
+        >
+          RTF to PDF
+        </h1>
+        <p class="text-gray-400 mb-6" data-i18n="tools:rtfToPdf.subtitle">
+          Convert Rich Text Format documents to PDF. Supports multiple files.
+        </p>
+
+        <div
+          id="drop-zone"
+          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+        >
+          <div class="flex flex-col items-center justify-center pt-5 pb-6">
+            <i class="ph ph-upload-simple text-4xl mb-3 text-gray-400"></i>
+            <p class="mb-2 text-sm text-gray-400">
+              <span class="font-semibold" data-i18n="upload.clickToSelect"
+                >Click to select files</span
+              >
+              <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
+            </p>
+            <p
+              class="text-xs text-gray-500"
+              data-i18n="upload.hints.oneOrMoreRtf"
+            >
+              One or more RTF files
+            </p>
+            <p class="text-xs text-gray-500" data-i18n="upload.filesNeverLeave">
+              Your files never leave your device.
+            </p>
+          </div>
+          <input
+            id="file-input"
+            type="file"
+            class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
+            accept=".rtf,text/rtf,application/rtf"
+            multiple
+          />
+        </div>
+
+        <div id="file-controls" class="hidden mt-4 flex gap-3">
+          <button
+            id="add-more-btn"
+            class="btn bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2"
+          >
+            <i data-lucide="plus"></i>
+            <span data-i18n="upload.addMore">Add More Files</span>
+          </button>
+          <button
+            id="clear-files-btn"
+            class="btn bg-gray-700 hover:bg-gray-600 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2"
+          >
+            <i data-lucide="trash-2"></i>
+            <span data-i18n="upload.clearAll">Clear All</span>
+          </button>
+        </div>
+
+        <div id="file-display-area" class="mt-4 space-y-2"></div>
+
+        <div id="convert-options" class="hidden mt-6">
+          <button id="process-btn" class="btn-gradient w-full">
+            Convert to PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="loader-modal"
+      class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-gray-800 p-8 rounded-lg flex flex-col items-center gap-4 border border-gray-700 shadow-xl"
+      >
+        <div class="solid-spinner"></div>
+        <p id="loader-text" class="text-white text-lg font-medium">
+          Processing...
+        </p>
+      </div>
+    </div>
+
+    <div
+      id="alert-modal"
+      class="fixed inset-0 bg-gray-900 bg-opacity-90 flex items-center justify-center z-50 hidden"
+    >
+      <div
+        class="bg-gray-800 rounded-lg shadow-xl p-6 max-w-sm w-full border border-gray-700"
+      >
+        <h3
+          id="alert-title"
+          class="text-xl font-bold text-white mb-2"
+          data-i18n="alert.title"
+          data-i18n="alert.title"
+        >
+          Alert
+        </h3>
+        <p id="alert-message" class="text-gray-300 mb-6"></p>
+        <button
+          id="alert-ok"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <section class="max-w-4xl mx-auto px-4 py-12">
+      <h2
+        class="text-2xl md:text-3xl font-bold text-white mb-8 text-center"
+        data-i18n="howItWorks.title"
+      >
+        How It Works
+      </h2>
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <div
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+          >
+            1
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-white mb-1">Upload File</h3>
+            <p class="text-gray-400" data-i18n="howItWorks.step1">
+              Click or drag and drop your file to begin
+            </p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+          >
+            2
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-white mb-1">Process</h3>
+            <p class="text-gray-400" data-i18n="howItWorks.step2">
+              Click the process button to start
+            </p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+          >
+            3
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-white mb-1">Download</h3>
+            <p class="text-gray-400" data-i18n="howItWorks.step3">
+              Save your processed file instantly
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Tools Section -->
+    <section class="max-w-6xl mx-auto px-4 py-12">
+      <h2
+        class="text-2xl md:text-3xl font-bold text-white mb-6 text-center"
+        data-i18n="relatedTools.title"
+      >
+        Related PDF Tools
+      </h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <a
+          href="merge-pdf.html"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+        >
+          <h3 class="text-white font-semibold mb-1">Merge PDF</h3>
+          <p class="text-gray-400 text-sm">Free online merge PDF tool</p>
+        </a>
+        <a
+          href="compress-pdf.html"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+        >
+          <h3 class="text-white font-semibold mb-1">Compress PDF</h3>
+          <p class="text-gray-400 text-sm">Free online compress PDF tool</p>
+        </a>
+        <a
+          href="split-pdf.html"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+        >
+          <h3 class="text-white font-semibold mb-1">Split PDF</h3>
+          <p class="text-gray-400 text-sm">Free online split PDF tool</p>
+        </a>
+        <a
+          href="edit-pdf.html"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+        >
+          <h3 class="text-white font-semibold mb-1">Edit PDF</h3>
+          <p class="text-gray-400 text-sm">Free online edit PDF tool</p>
+        </a>
+        <a
+          href="rotate-pdf.html"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+        >
+          <h3 class="text-white font-semibold mb-1">Rotate PDF</h3>
+          <p class="text-gray-400 text-sm">Free online rotate PDF tool</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-4xl mx-auto px-4 py-12">
+      <h2
+        class="text-2xl md:text-3xl font-bold text-white mb-6 text-center"
+        data-i18n="faq.sectionTitle"
+      >
+        Frequently Asked Questions
+      </h2>
+      <div class="faq-list">
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            Why does the first RTF file take longer to convert?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            The converter is LibreOffice compiled to WebAssembly, and the engine
+            is about 77 MB compressed. It's downloaded and started the first
+            time you convert in a session; after that, each file takes only a
+            few seconds.
+          </p>
+        </details>
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            What RTF formatting is preserved in the PDF?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            Font styles such as bold and italic, paragraph alignment, lists,
+            tables, and embedded images come through as they would if you
+            exported the file from LibreOffice Writer. Embedded OLE objects,
+            such as inserted spreadsheets, may not render fully.
+          </p>
+        </details>
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            Will my fonts look the same?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            Only fonts bundled with the engine are available, which covers
+            common Latin, Arabic, and Hebrew faces. Fonts that aren't bundled
+            are replaced with the closest substitute, so line breaks and spacing
+            can shift slightly.
+          </p>
+        </details>
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            Can I convert many RTF files at once?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            Yes. One file downloads as a PDF with the same base name; several
+            files download together as rtf-converted.zip with one PDF per file,
+            and duplicate names are numbered automatically.
+          </p>
+        </details>
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            What's the difference between this and Word to PDF?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            Both use the same LibreOffice engine and produce the same result for
+            RTF.
+            <a href="/pdf-lab/word-to-pdf" class="text-indigo-300 hover:text-indigo-400"
+              >Word to PDF</a
+            >
+            also accepts .doc, .docx, and .odt, so use it when you have a mix of
+            formats in one batch.
+          </p>
+        </details>
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            Does it handle RTF from WordPad, TextEdit, or legal and medical
+            software?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            RTF written by any standard word processor converts, including files
+            from WordPad, TextEdit, and exports from records systems.
+            Proprietary extensions inside such files may be dropped, but the
+            text and standard formatting still convert.
+          </p>
+        </details>
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            What about text in Chinese, Japanese, Korean, or Indic scripts?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            Those fonts aren't bundled with the browser engine, so text in these
+            scripts may render with a fallback font or as boxes. Latin, Arabic,
+            and Hebrew scripts are covered.
+          </p>
+        </details>
+        <details class="faq-d">
+          <summary class="faq-d-q">
+            Is my document sent to a LibreOffice server?
+            <i data-lucide="plus" class="faq-d-icon"></i>
+          </summary>
+          <p class="faq-d-a">
+            No. The whole LibreOffice engine runs inside your browser tab as
+            WebAssembly. Your file is converted locally, and the only thing
+            downloaded is the engine itself.
+          </p>
+        </details>
+      </div>
+    </section>
+     <footer class="srlab-footer" data-simple-footer="true">
+      <div class="srlab-footer__inner">
+        <div class="srlab-footer__brand">
+          <div class="srlab-footer__title">
+            <img
+              src="/pdf-lab/images/brand/icon-96.png"
+              alt=""
+            />
+            <span
+              >S&amp;R Lab PDF 작업실</span
+            >
+          </div>
+          <p>
+            본관 2층 화병스트레스센터 · S&amp;R Lab 연구실 내부 도구입니다. 올린 문서는
+            이 브라우저 안에서만 처리되고 어디에도 저장·전송되지 않습니다.
+          </p>
+          <p>
+            <span data-i18n="footer.version">Version</span>
+            <span id="app-version">2.8.12</span> · S&R Lab PDF 작업실 (AGPL-3.0) 기반,
+            연구실용으로 고쳐 쓴 판입니다.
+          </p>
+        </div>
+        <div class="srlab-footer__links">
+          <a href="https://beanalogue.github.io/hwp-web/">HWP 문서실</a>
+          <a href="https://github.com/beanalogue/pdf-lab">소스 · 라이선스</a>
+          <a href="https://github.com/alam00000/bentopdf">원본 S&R Lab PDF 작업실</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "RTF to PDF - BentoPDF",
+        "applicationCategory": "PDF Tool",
+        "operatingSystem": "Any - Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to rtf to pdf online",
+        "description": "Learn how to rtf to pdf using BentoPDF",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Upload File",
+            "text": "Click or drag and drop your file"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Process",
+            "text": "Click the process button"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Download",
+            "text": "Download your processed file"
+          }
+        ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.bentopdf.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "RTF to PDF",
+            "item": "https://www.bentopdf.com/rtf-to-pdf"
+          }
+        ]
+      }
+    </script>
+  </body>
+</html>
