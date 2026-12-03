@@ -14,6 +14,13 @@ import { join, relative } from 'node:path';
 const DIST = process.argv[2] || 'dist';
 const BRAND = 'S&R Lab PDF 작업실';
 
+// 사이트 홈 주소. BASE_URL(예: /pdf-lab)이 홈 링크의 유일한 기준이다.
+const BASE = (process.env.BASE_URL || '/').replace(/\/?$/, '/');
+const BASE_NO_SLASH = BASE.replace(/\/$/, '');
+const escapedBaseNoSlash = BASE_NO_SLASH.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// `href="/pdf-lab"`(끝 슬래시 없음)만 정확히 집는다. `/pdf-lab/merge-pdf.html`은 건드리지 않는다.
+const BASE_LINK_RE = new RegExp(`href="${escapedBaseNoSlash}"`, 'g');
+
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
@@ -35,6 +42,11 @@ for (const file of walk(DIST)) {
   const before = html;
 
   html = html.replace(/<html lang="[^"]*"/g, '<html lang="ko"');
+
+  // 상단 로고·홈 링크: base 자체를 가리키는 링크는 반드시 끝 슬래시까지 남긴다.
+  // (`href="/pdf-lab"`은 GitHub Pages에서 301을 한 번 더 타고, 서비스워커·언어 처리와
+  //  엮이면 404로 떨어진다. 홈 주소는 `/pdf-lab/`이다.)
+  if (BASE !== '/') html = html.replace(BASE_LINK_RE, `href="${BASE}"`);
 
   // 표준 URL·소셜 카드: bentopdf.com을 가리키는 것들은 남기지 않는다
   html = stripTagBlocks(html, [

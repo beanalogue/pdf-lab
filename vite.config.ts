@@ -661,12 +661,12 @@ function rewriteHtmlPathsPlugin(): Plugin {
         ].find((candidate) => fs.existsSync(candidate));
         if (!diskPath) continue;
         const source = fs.readFileSync(diskPath, 'utf8');
+        // S&R Lab PDF 작업실: 사이트의 홈은 `/pdf-lab/`(끝 슬래시 있음)이다.
+        // 예전에는 아래에서 base 자체를 가리키는 링크의 끝 슬래시를 떼어
+        // `/pdf-lab`으로 만들었는데, 로고·홈 링크가 리다이렉트를 한 번 더 타고
+        // GitHub Pages에서 404로 떨어지는 원인이 되어 그 처리를 없앴다.
         const updated = source
           .replace(hrefRegex, `href="${normalizedBase}`)
-          .replaceAll(
-            `href="${normalizedBase}"`,
-            `href="${normalizedBase.slice(0, -1)}"`
-          )
           .replace(srcRegex, `src="${normalizedBase}`)
           .replace(contentRegex, `content="${normalizedBase}`);
         if (updated !== source) {

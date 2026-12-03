@@ -48,6 +48,8 @@ npm run build:srlab
 node tests/srlab-e2e.mjs home     # 데스크톱(1280×800)·모바일(390×844) 첫 화면, 콘솔 에러
 node tests/srlab-e2e.mjs tools1   # 합치기·나누기·압축 실제 처리
 node tests/srlab-e2e.mjs tools2   # PDF→Word·OCR 실제 처리
+node tests/srlab-e2e.mjs nav      # 상단 로고 클릭 → 홈(/pdf-lab/) 200 이동 (도구 페이지 5곳)
+LIVE=1 node tests/srlab-e2e.mjs nav   # 배포된 사이트에서 같은 확인
 ```
 
 결과 스크린샷과 산출물은 `artifacts/`에 남습니다.

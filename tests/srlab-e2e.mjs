@@ -301,6 +301,50 @@ async function main() {
       }
       await ctx.close();
     }
+
+    // 상단 로고·홈 링크가 홈(/pdf-lab/)으로 200 이동하는지 페이지 여러 곳에서 확인한다.
+    if (mode === 'nav' || mode === 'all') {
+      const targets = [
+        'merge-pdf.html',
+        'split-pdf.html',
+        'compress-pdf.html',
+        'sign-pdf.html',
+        'edit-pdf.html',
+      ];
+      for (const name of targets) {
+        const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+        const page = await ctx.newPage();
+        watch(page, `nav-${name}`);
+        const navs = [];
+        page.on('response', (r) => {
+          if (r.request().isNavigationRequest()) navs.push({ status: r.status(), url: r.url() });
+        });
+        await page.goto(`${ORIGIN}${BASE}${name}`, { waitUntil: 'networkidle' });
+        await page.waitForTimeout(2000);
+        const brandHref = await page.getAttribute('.srlab-brand', 'href');
+        const langLinks = await page.evaluate(() =>
+          [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')))]
+            .filter((h) => h && (h === '/pdf-lab' || h.startsWith('/ko/') || /\/pdf-lab\/(ko|ja|en|zh)\//.test(h)))
+        );
+        await page.click('.srlab-brand', { timeout: 15000 });
+        await page.waitForTimeout(2500);
+        const nav = navs.at(-1);
+        const step = {
+          name: `nav ${name}`,
+          brandHref,
+          langLinks,
+          status: nav?.status,
+          landed: page.url(),
+          ok:
+            brandHref === BASE &&
+            langLinks.length === 0 &&
+            nav?.status === 200 &&
+            page.url() === `${ORIGIN}${BASE}`,
+        };
+        report.steps.push(step);
+        await ctx.close();
+      }
+    }
   } finally {
     await browser.close();
     if (!LIVE) server.close();

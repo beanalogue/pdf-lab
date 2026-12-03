@@ -15,7 +15,6 @@ import {
 import {
   initI18n,
   applyTranslations,
-  rewriteLinks,
   injectLanguageSwitcher,
   t,
   trText,
@@ -1618,8 +1617,11 @@ const init = async () => {
     });
   }
 
-  // Rewrite links after all dynamic content is fully loaded
-  rewriteLinks();
+  // S&R Lab PDF 작업실: 언어별 디렉터리(/ko/, /ja/ …)를 만들지 않고 모든 페이지를
+  // 사이트 루트(/pdf-lab/*.html)에 둔다. 그런데 rewriteLinks()는 현재 언어(기본 한국어)를
+  // 링크 앞에 붙여 `/pdf-lab/ko/merge-pdf.html`처럼 존재하지 않는 주소를 만들어 404를 냈다
+  // (로고·도구 카드 등 모든 내부 링크). 그래서 링크 재작성은 호출하지 않는다.
+  // rewriteLinks();
 };
 
 window.addEventListener('load', init);
