@@ -1,0 +1,16 @@
+S&R Lab PDF 작업실
+==================
+
+이 배포본은 BentoPDF(https://github.com/alam00000/bentopdf, v2.8.12)를
+동의대학교 S&R Lab 연구실용으로 고쳐 쓴 것입니다.
+원본과 마찬가지로 GNU Affero General Public License v3.0(AGPL-3.0)으로 배포합니다.
+전문은 LICENSE 파일에 있습니다.
+
+바꾼 부분
+- 브랜드(이름·엠블럼·파비콘·앱 아이콘·매니페스트)와 색 체계
+- 상단 바·푸터·첫 화면 안내 문구, HWP 문서실(hwp-web) 링크
+- 후원 배너·광고·영문 마케팅 섹션 제거 (SIMPLE_MODE 빌드 + 템플릿 정리)
+- UI 기본 언어 한국어
+- 배포 경로(/pdf-lab)와 검색 노출 설정(noindex)
+
+원본 저작권은 BentoPDF 기여자들에게 있습니다.
