@@ -16,6 +16,8 @@ const DIST = join(APP, 'dist');
 const ART = join(APP, 'artifacts');
 const BASE = '/pdf-lab/';
 const PORT = 8791;
+const LIVE = process.env.LIVE === '1';
+const ORIGIN = LIVE ? 'https://beanalogue.github.io' : `http://127.0.0.1:${PORT}`;
 const CHROME =
   '/workspace/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome';
 
@@ -92,7 +94,7 @@ async function shot(page, name) {
 
 async function runTool(page, { name, url, files, action = '#process-btn', waitText, prepare }) {
   const step = { name, url, ok: false };
-  await page.goto(`http://127.0.0.1:${PORT}${BASE}${url}`, {
+  await page.goto(`${ORIGIN}${BASE}${url}`, {
     waitUntil: 'domcontentloaded',
   });
   await page.waitForSelector('#file-input', { state: 'attached', timeout: 30000 });
@@ -134,7 +136,7 @@ async function runTool(page, { name, url, files, action = '#process-btn', waitTe
 async function main() {
   const mode = process.argv[2] || 'home';
   await mkdir(ART, { recursive: true });
-  await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+  if (!LIVE) await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
   const browser = await chromium.launch({
     executablePath: CHROME,
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
@@ -149,7 +151,7 @@ async function main() {
       });
       const page = await ctx.newPage();
       watch(page, 'desktop');
-      await page.goto(`http://127.0.0.1:${PORT}${BASE}`, {
+      await page.goto(`${ORIGIN}${BASE}`, {
         waitUntil: 'networkidle',
       });
       await page.waitForTimeout(2500);
@@ -167,7 +169,7 @@ async function main() {
         hero: document.querySelector('.srlab-hero__title')?.textContent.trim(),
         searchPlaceholder: document.querySelector('#search-bar')?.placeholder,
       }));
-      report.home = { ...info, shot: await shot(page, 'desktop-home') };
+      report.home = { ...info, shot: await shot(page, LIVE ? 'live-desktop-home' : 'desktop-home') };
       await ctx.close();
 
       const mctx = await browser.newContext({
@@ -179,12 +181,12 @@ async function main() {
       });
       const mpage = await mctx.newPage();
       watch(mpage, 'mobile');
-      await mpage.goto(`http://127.0.0.1:${PORT}${BASE}`, {
+      await mpage.goto(`${ORIGIN}${BASE}`, {
         waitUntil: 'networkidle',
       });
       await mpage.waitForTimeout(2500);
       report.mobile = {
-        shot: await shot(mpage, 'mobile-home'),
+        shot: await shot(mpage, LIVE ? 'live-mobile-home' : 'mobile-home'),
         cards: await mpage.locator('#tool-grid .tool-card').count(),
         overflow: await mpage.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth + 1
@@ -224,11 +226,11 @@ async function main() {
         files: [S('srlab-sample-a.pdf')],
       });
       // 도구 화면 스크린샷 한 장
-      await page.goto(`http://127.0.0.1:${PORT}${BASE}merge-pdf.html`, {
+      await page.goto(`${ORIGIN}${BASE}merge-pdf.html`, {
         waitUntil: 'domcontentloaded',
       });
       await page.waitForTimeout(2000);
-      report.toolPage = await shot(page, 'desktop-merge-tool');
+      report.toolPage = await shot(page, LIVE ? 'live-desktop-merge-tool' : 'desktop-merge-tool');
       await ctx.close();
     }
 
@@ -242,6 +244,19 @@ async function main() {
       watch(page, 'tools2');
       const S = (f) => join(APP, 'samples', f);
 
+      // Word→PDF는 이 배포에서 LibreOffice WASM을 못 써서 꺼 두었다 — 안내가 뜨는지 확인
+      {
+        const step = { name: 'word-to-pdf-disabled', url: 'word-to-pdf.html', ok: false };
+        await page.goto(`${ORIGIN}${BASE}word-to-pdf.html`, {
+          waitUntil: 'domcontentloaded',
+        });
+        await page.waitForTimeout(2500);
+        const text = await page.locator('body').innerText();
+        step.ok = /사용할 수 없|not available in this deployment/i.test(text);
+        step.text = text.replace(/\s+/g, ' ').slice(0, 120);
+        await page.screenshot({ path: join(ART, 'word-to-pdf-disabled.png') });
+        report.steps.push(step);
+      }
       await runTool(page, {
         name: 'pdf-to-word',
         url: 'pdf-to-word.html',
@@ -250,7 +265,7 @@ async function main() {
       // OCR: 언어(eng)를 고르고 처리한 뒤 결과 글자를 확인한다
       {
         const step = { name: 'ocr', url: 'ocr-pdf.html', ok: false };
-        await page.goto(`http://127.0.0.1:${PORT}${BASE}ocr-pdf.html`, {
+        await page.goto(`${ORIGIN}${BASE}ocr-pdf.html`, {
           waitUntil: 'domcontentloaded',
         });
         await page.waitForSelector('#file-input', { state: 'attached' });
@@ -288,7 +303,7 @@ async function main() {
     }
   } finally {
     await browser.close();
-    server.close();
+    if (!LIVE) server.close();
   }
 
   const out = join(ART, `report-${mode}.json`);

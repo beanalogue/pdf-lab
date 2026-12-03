@@ -69,3 +69,11 @@ BentoPDF 원본과 같은 **AGPL-3.0**(`LICENSE`). 이 저장소의 수정본도
   (PDF → Word 방향은 정상). 오피스 파일 변환이 필요하면 COOP/COEP 헤더를 붙일 수 있는 호스팅(Netlify 등)을 쓰세요.
 - PyMuPDF·Ghostscript·CoherentPDF WASM은 jsDelivr CDN에서 받아 옵니다. 폐쇄망에서는 `VITE_WASM_*`로
   사내 주소를 지정해 다시 빌드해야 합니다.
+
+## 이 배포에서 꺼 둔 도구
+
+GitHub Pages는 `Cross-Origin-Opener-Policy`/`Embedder-Policy` 헤더를 붙일 수 없어 LibreOffice WASM이
+동작하지 않습니다(브라우저 탭이 죽습니다). 그래서 오피스·문서 **→ PDF** 쪽 13개 도구
+(word/excel/powerpoint/odt/ods/odp/odg/rtf/wps/wpd/pages/pub/vsd → pdf)를 `public/config.json`에서
+꺼 두었습니다. 도구 목록에는 남아 있지만 열면 "이 배포에서는 사용할 수 없습니다" 안내가 나옵니다.
+COOP/COEP를 붙일 수 있는 호스팅(Netlify·Cloudflare Pages)으로 옮기면 이 목록만 비우면 됩니다.

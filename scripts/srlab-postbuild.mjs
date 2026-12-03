@@ -59,6 +59,15 @@ for (const file of walk(DIST)) {
       '</head>'
   );
 
+  // 구조화 데이터(JSON-LD)의 표준 URL
+  html = html.replace(
+    /(<script[^>]+application\/ld\+json[^>]*>[\s\S]*?<\/script>)/gi,
+    (block) =>
+      block
+        .replace(/https?:\/\/(www\.)?bentopdf\.com/gi, 'https://beanalogue.github.io/pdf-lab')
+        .replace(/BentoPDF/g, BRAND)
+  );
+
   // 제목·본문 표기 (스크립트 블록은 건드리지 않는다)
   const parts = html.split(/(<script[\s\S]*?<\/script>)/i);
   for (let i = 0; i < parts.length; i += 1) {
