@@ -1,0 +1,110 @@
+/* ============================================================================
+   S&R Lab PDF 작업실 — 드롭존 · 주 버튼 · 모바일 도구 목록 정리 (2026-12-10)
+   추가 전용 파일입니다. 기존 번들·스크립트·처리 로직은 건드리지 않습니다.
+   ========================================================================== */
+
+/* ---------- 1. 드롭존: 한눈에 '여기에 놓는다' ---------- */
+#drop-zone{
+  border-radius:14px;
+  border-width:2px;
+  border-color:#8fd2c88a;
+  background:#0f3232;
+  transition:background-color .2s ease,border-color .2s ease;
+}
+#drop-zone:hover,
+#drop-zone.is-dragover{
+  background:#2c615e;
+  border-color:#a8dfd6;
+}
+#drop-zone .ph,
+#drop-zone > div > i{
+  color:#8fd2c8;
+  font-size:2.9rem;
+  line-height:1;
+  margin-bottom:12px;
+}
+#drop-zone p:first-of-type{
+  font-size:1rem;
+  line-height:1.5;
+  color:#c2d6d2;
+}
+#drop-zone p:first-of-type .font-semibold{
+  color:#f4f3ee;
+  font-weight:700;
+  font-size:1.06rem;
+}
+#drop-zone p{color:#9fbfba;word-break:keep-all;text-wrap:pretty}
+#drop-zone p:first-of-type{max-width:22em;margin-left:auto;margin-right:auto}
+@media (max-width:640px){
+  #drop-zone{height:auto!important;min-height:196px;padding:22px 16px}
+  #drop-zone .ph,
+  #drop-zone > div > i{font-size:2.4rem}
+  #drop-zone p:first-of-type{font-size:.92rem}
+}
+
+/* ---------- 2. 주 동작 버튼 하나를 확실하게 ---------- */
+#process-btn,
+.btn-gradient{
+  background:linear-gradient(180deg,#2b7d76,#246b65);
+  color:#f4f3ee;
+  border:1px solid #8fd2c83d;
+  border-radius:12px;
+  min-height:52px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.01em;
+  box-shadow:0 6px 18px #0000003d;
+  transition:filter .15s ease,transform .12s ease;
+}
+#process-btn:hover,
+.btn-gradient:hover{filter:brightness(1.08);box-shadow:0 8px 20px #0000004d}
+#process-btn:active,
+.btn-gradient:active{transform:translateY(1px)}
+#process-btn:disabled,
+.btn-gradient:disabled{opacity:.55;box-shadow:none;cursor:not-allowed}
+@media (max-width:640px){
+  #process-btn,.btn-gradient{min-height:56px;font-size:16px}
+}
+
+/* ---------- 3. 모바일 홈: 도구 목록을 2열로 촘촘하게 ---------- */
+@media (max-width:519px){
+  #tool-grid:not(.compact-mode) .category-tools,
+  #tool-grid:not(.compact-mode) #search-results,
+  .lp #tool-grid:not(.compact-mode) .category-tools,
+  .lp #tool-grid:not(.compact-mode) #search-results{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1px;
+  }
+  #tool-grid:not(.compact-mode) .tool-card,
+  .lp #tool-grid:not(.compact-mode) .tool-card{
+    min-height:0;
+    padding:14px 12px 16px;
+  }
+  #tool-grid:not(.compact-mode) .tool-card>svg,
+  #tool-grid:not(.compact-mode) .tool-card>i.ph,
+  .lp #tool-grid:not(.compact-mode) .tool-card>svg,
+  .lp #tool-grid:not(.compact-mode) .tool-card>i.ph{
+    width:22px;height:22px;font-size:20px;
+  }
+  #tool-grid:not(.compact-mode) .tool-card h3,
+  .lp #tool-grid:not(.compact-mode) .tool-card h3{
+    margin-top:12px;
+    font-size:13px;
+    line-height:1.35;
+  }
+  #tool-grid:not(.compact-mode) .tool-card p,
+  .lp #tool-grid:not(.compact-mode) .tool-card p{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
+    margin-top:5px;
+    font-size:11px;
+    line-height:1.45;
+    word-break:keep-all;
+  }
+  .srlab-brand__text small{display:none}
+}
+
+/* ---------- 4. 좁은 화면 가로 넘침 방지 ---------- */
+html,body{overflow-x:hidden}
