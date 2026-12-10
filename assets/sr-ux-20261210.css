@@ -94,9 +94,7 @@
   }
   #tool-grid:not(.compact-mode) .tool-card p,
   .lp #tool-grid:not(.compact-mode) .tool-card p{
-    display:-webkit-box;
-    -webkit-box-orient:vertical;
-    -webkit-line-clamp:2;
+    max-height:2.9em;
     overflow:hidden;
     margin-top:5px;
     font-size:11px;
